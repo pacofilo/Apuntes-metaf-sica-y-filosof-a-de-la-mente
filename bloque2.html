@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloque II: Ser, Unidad y Categorías — Metafísica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary:#FAF9F5; --bg-secondary:#F0EDE6; --bg-card:#FFFFFF;
+            --text-primary:#2D2B28; --text-secondary:#6B6560; --text-tertiary:#9B9590;
+            --accent:#1A5C8C; --accent-light:rgba(26,92,140,0.08);
+            --border:rgba(0,0,0,0.07); --border-hover:rgba(0,0,0,0.15);
+            --shadow-md:0 3px 12px rgba(0,0,0,0.07),0 1px 3px rgba(0,0,0,0.04);
+            --radius:14px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'DM Sans',-apple-system,sans-serif; background:var(--bg-primary); color:var(--text-primary); line-height:1.6; font-size:16px; }
+
+        .header { background:var(--bg-primary); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; backdrop-filter:blur(12px); }
+        .header-inner { max-width:1280px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+        .logo-area { display:flex; align-items:center; gap:12px; }
+        .logo-icon { width:34px; height:34px; background:var(--accent); border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:15px; }
+        .logo-text { font-family:'Instrument Serif',Georgia,serif; font-size:20px; color:var(--text-primary); letter-spacing:-0.02em; }
+        .back-btn {
+            display:inline-flex; align-items:center; gap:7px;
+            background:var(--bg-secondary); color:var(--text-secondary);
+            padding:7px 16px; border-radius:20px; font-size:13px; font-weight:500;
+            text-decoration:none; border:1px solid var(--border); transition:all 0.2s;
+        }
+        .back-btn:hover { background:var(--accent-light); color:var(--accent); border-color:var(--accent); }
+
+        .bloque-hero { max-width:1280px; margin:0 auto; padding:44px 20px 30px; }
+        .bloque-num { font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); opacity:0.7; margin-bottom:8px; }
+        .bloque-title { font-family:'Instrument Serif',Georgia,serif; font-size:clamp(28px,5vw,52px); font-weight:400; line-height:1.1; letter-spacing:-0.02em; margin-bottom:14px; }
+        .bloque-desc { color:var(--text-secondary); font-size:16px; max-width:700px; line-height:1.7; }
+        .sh-rule-row { display:flex; align-items:center; gap:12px; margin:30px 0; }
+        .sh-rule { flex:1; height:1.5px; background:var(--accent); opacity:0.25; }
+        .sh-gem { font-size:9px; color:var(--accent); opacity:0.5; }
+
+        .main { max-width:1280px; margin:0 auto; padding:0 20px 80px; }
+
+        .section-block { margin-bottom:52px; }
+        .section-num { font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); opacity:0.65; margin-bottom:5px; }
+        .section-title { font-family:'Instrument Serif',Georgia,serif; font-size:26px; font-weight:400; margin-bottom:12px; }
+        .section-intro { color:var(--text-secondary); font-size:15px; line-height:1.75; margin-bottom:20px; max-width:820px; }
+
+        .subsec-buttons { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+        .subsec-btn {
+            display:inline-flex; align-items:center; gap:8px;
+            background:var(--bg-card); border:1px solid var(--border);
+            border-radius:10px; padding:10px 18px; cursor:pointer;
+            font-family:'DM Sans',sans-serif; font-size:14px; font-weight:500;
+            color:var(--text-primary); transition:all 0.2s; text-align:left;
+        }
+        .subsec-btn:hover { background:var(--accent-light); border-color:var(--accent); color:var(--accent); box-shadow:var(--shadow-md); transform:translateY(-1px); }
+        .subsec-btn .btn-icon { font-size:16px; }
+        .subsec-btn .btn-arrow { font-size:12px; opacity:0.4; margin-left:4px; }
+
+        .modal-overlay {
+            display:none; position:fixed; inset:0;
+            background:rgba(0,0,0,0.45); z-index:1000;
+            align-items:center; justify-content:center;
+            padding:20px; backdrop-filter:blur(4px);
+        }
+        .modal-overlay.active { display:flex; }
+        .modal-box {
+            background:#fff; border-radius:var(--radius);
+            max-width:760px; width:100%;
+            max-height:88vh; display:flex; flex-direction:column;
+            box-shadow:0 20px 60px rgba(0,0,0,0.2);
+            transition:all 0.3s ease; position:relative;
+        }
+        .modal-box.fullscreen { max-width:100%; max-height:100vh; border-radius:0; position:fixed; inset:0; }
+        .modal-header {
+            padding:18px 20px 14px; border-bottom:1px solid var(--border);
+            display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-shrink:0;
+        }
+        .modal-header-left { display:flex; flex-direction:column; gap:4px; }
+        .modal-num { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); opacity:0.7; }
+        .modal-title { font-family:'Instrument Serif',Georgia,serif; font-size:22px; font-weight:400; line-height:1.3; }
+        .modal-actions { display:flex; gap:6px; flex-shrink:0; }
+        .modal-btn {
+            width:32px; height:32px; border:1px solid var(--border); border-radius:8px;
+            background:var(--bg-secondary); cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            font-size:14px; color:var(--text-secondary); transition:all 0.18s;
+        }
+        .modal-btn:hover { background:var(--accent-light); border-color:var(--accent); color:var(--accent); }
+        .modal-body {
+            padding:22px 24px 28px; overflow-y:auto; flex:1;
+            font-size:15px; line-height:1.75; color:var(--text-primary);
+        }
+        .modal-body h3 { font-family:'Instrument Serif',Georgia,serif; font-size:19px; font-weight:400; color:var(--accent); margin:22px 0 10px; }
+        .modal-body h3:first-child { margin-top:0; }
+        .modal-body h4 { font-size:14px; font-weight:600; color:var(--text-primary); margin:18px 0 8px; text-transform:uppercase; letter-spacing:0.06em; }
+        .modal-body p { margin-bottom:12px; color:var(--text-secondary); }
+        .modal-body p:last-child { margin-bottom:0; }
+        .modal-body strong { color:var(--text-primary); font-weight:600; }
+        .modal-body em { font-style:italic; }
+        .modal-body ul, .modal-body ol { padding-left:22px; margin-bottom:12px; color:var(--text-secondary); }
+        .modal-body li { margin-bottom:6px; }
+        .modal-body blockquote {
+            border-left:3px solid var(--accent); padding:10px 16px;
+            margin:16px 0; background:var(--bg-secondary); border-radius:0 8px 8px 0;
+            font-style:italic; color:var(--text-secondary); font-size:14px;
+        }
+        .modal-body .tabla-container { overflow-x:auto; margin:16px 0; }
+        .modal-body table { width:100%; border-collapse:collapse; font-size:13px; }
+        .modal-body th { background:var(--bg-secondary); font-weight:600; padding:8px 12px; text-align:left; border:1px solid var(--border); }
+        .modal-body td { padding:7px 12px; border:1px solid var(--border); color:var(--text-secondary); }
+        .modal-body .img-block { text-align:center; margin:18px 0; }
+        .modal-body .img-block img { max-width:100%; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+        .modal-body .img-caption { font-size:12px; color:var(--text-tertiary); margin-top:6px; font-style:italic; }
+        .modal-body .callout {
+            background:var(--accent-light); border:1px solid rgba(26,92,140,0.2);
+            border-radius:10px; padding:14px 16px; margin:16px 0;
+        }
+        .modal-body .callout strong { color:var(--accent); }
+
+        .footer { max-width:1280px; margin:0 auto; padding:24px 20px; border-top:1px solid var(--border); text-align:center; }
+        .footer p { font-size:13px; color:var(--text-tertiary); }
+        .footer a { color:var(--accent); text-decoration:none; }
+
+        @media(max-width:600px){
+            .modal-box { max-height:95vh; }
+            .subsec-buttons { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">φ</div>
+            <span class="logo-text">Metafísica y Filosofía de la Mente</span>
+        </div>
+        <a class="back-btn" href="index.html">← Volver al índice</a>
+    </div>
+</header>
+
+<div class="bloque-hero">
+    <p class="bloque-num">Bloque II</p>
+    <h1 class="bloque-title">Ser, Unidad y Categorías</h1>
+    <p class="bloque-desc">El debate entre unidad y pluralidad, las categorías del ser en Aristóteles y Kant, el problema de los universales y el dualismo en Oriente y Occidente.</p>
+    <div class="sh-rule-row">
+        <span class="sh-gem">◆</span><span class="sh-rule"></span>
+        <span class="sh-gem">◇</span><span class="sh-rule"></span>
+        <span class="sh-gem">◆</span><span class="sh-rule"></span>
+        <span class="sh-gem">◇</span><span class="sh-rule"></span>
+        <span class="sh-gem">◆</span>
+    </div>
+</div>
+
+<main class="main">
+
+    <!-- ===== SECCIÓN 4 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 4</p>
+        <h2 class="section-title">Unidad y pluralidad</h2>
+        <p class="section-intro">El debate entre unidad y pluralidad es uno de los ejes del pensamiento metafísico: <strong>¿es la realidad fundamentalmente una o múltiple?</strong> Los grandes sistemas filosóficos han tomado partido en este debate con argumentos de enorme profundidad.</p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m4-1')">
+                <span class="btn-icon">🌊</span>
+                <span class="btn-label">4.1 Los monistas</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m4-2')">
+                <span class="btn-icon">⚛️</span>
+                <span class="btn-label">4.2 Los pluralistas</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SECCIÓN 5 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 5</p>
+        <h2 class="section-title">Categorías y modos de ser</h2>
+        <p class="section-intro">Las categorías son las formas más generales bajo las cuales pensamos y organizamos la realidad. Cada gran sistema filosófico propone sus propias <strong>categorías ontológicas</strong>, desde Aristóteles hasta Kant.</p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m5-1')">
+                <span class="btn-icon">🏛️</span>
+                <span class="btn-label">5.1 Las categorías de Aristóteles</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m5-2')">
+                <span class="btn-icon">📐</span>
+                <span class="btn-label">5.2 Las categorías de Kant</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m5-3')">
+                <span class="btn-icon">💎</span>
+                <span class="btn-label">5.3 Modos de ser</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SECCIÓN 6 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 6</p>
+        <h2 class="section-title">Entidades físicas y objetos ideales: el problema de los universales</h2>
+        <p class="section-intro">Uno de los debates más prolongados de la historia de la filosofía: <strong>¿tienen existencia real los conceptos generales</strong> como «justicia», «blancura» o «triángulo», o son solo nombres? Este problema ha dividido a los filósofos durante siglos.</p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m6-1')">
+                <span class="btn-icon">❓</span>
+                <span class="btn-label">6.1 El problema</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m6-2')">
+                <span class="btn-icon">💡</span>
+                <span class="btn-label">6.2 El realismo de los universales</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m6-3')">
+                <span class="btn-icon">🔤</span>
+                <span class="btn-label">6.3 El nominalismo</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m6-4')">
+                <span class="btn-icon">🧠</span>
+                <span class="btn-label">6.4 El conceptualismo</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SECCIÓN 7 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 7</p>
+        <h2 class="section-title">El realismo dualista en la Filosofía Oriental y Occidental</h2>
+        <p class="section-intro">El dualismo afirma que la realidad está constituida por <strong>dos principios, sustancias o dimensiones fundamentalmente distintas e irreductibles</strong>. Esta posición aparece en las tradiciones filosóficas de Oriente y Occidente con matices muy reveladores.</p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m7-1')">
+                <span class="btn-icon">⚖️</span>
+                <span class="btn-label">7.1 El dualismo en Occidente</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m7-2')">
+                <span class="btn-icon">☯️</span>
+                <span class="btn-label">El Yin y el Yang: dualismo en Oriente</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+</main>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 4                                           -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m4-1">
+    <div class="modal-box" id="box-m4-1">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">4.1</span>
+                <h2 class="modal-title">Los monistas</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m4-1')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m4-1')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Los filósofos monistas defienden que, bajo la aparente diversidad del mundo, existe <strong>una realidad única y fundamental</strong>:</p>
+            <ul>
+                <li><strong>Tales de Mileto:</strong> el principio único (arché) de todo es el agua.</li>
+                <li><strong>Heráclito:</strong> la unidad subyacente es el Logos, la razón que gobierna el cambio perpetuo.</li>
+                <li><strong>Parménides:</strong> solo existe el Ser, uno, eterno e inmóvil; la multiplicidad es ilusión.</li>
+                <li><strong>Spinoza:</strong> solo existe una sustancia infinita (Dios o la Naturaleza); todo lo demás son modos de esa única sustancia.</li>
+            </ul>
+
+            <div class="img-block">
+                <img src="img/img_p19_1.png" alt="Spinoza: Sustancia, Atributos y Modos">
+                <p class="img-caption">Diagrama: La estructura ontológica de Spinoza — Sustancia, Atributos y Modos del ser</p>
+            </div>
+
+            <div class="callout">
+                <p><strong>Una metáfora para entenderlo:</strong></p>
+                <p>Las olas son el océano. No están hechas de otra cosa. No están fuera del océano. Pero tampoco son el océano completo: son expresiones particulares, temporales, limitadas de algo infinito.</p>
+                <p>Tú eres una ola. Yo soy otra ola. Esta mesa es otra ola. El pensamiento que tienes ahora mismo es otra ola. Todas somos el mismo océano expresándose.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m4-2">
+    <div class="modal-box" id="box-m4-2">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">4.2</span>
+                <h2 class="modal-title">Los pluralistas</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m4-2')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m4-2')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Los pluralistas afirman que la realidad está compuesta de <strong>múltiples elementos irreductibles</strong>, en contraposición directa a los monistas:</p>
+            <ul>
+                <li><strong>Empédocles:</strong> cuatro elementos irreductibles (tierra, agua, fuego, aire) y dos fuerzas (amor y odio).</li>
+                <li><strong>Anaxágoras:</strong> infinitas «semillas» (homeomerías) de todo tipo forman la realidad.</li>
+                <li><strong>Demócrito y Leucipo:</strong> los átomos, infinitos e indivisibles, en el vacío.</li>
+                <li><strong>Leibniz:</strong> las mónadas, sustancias simples e irreductibles, son los elementos últimos.</li>
+            </ul>
+            <div class="callout">
+                <p><strong>La diferencia clave con los monistas:</strong> mientras el monista busca el principio común que unifica toda la realidad, el pluralista defiende que esa búsqueda de unidad traiciona la riqueza y diversidad genuina del mundo. Para el pluralista, la multiplicidad no es una ilusión, sino el dato fundamental.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 5                                           -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m5-1">
+    <div class="modal-box" id="box-m5-1">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">5.1</span>
+                <h2 class="modal-title">Las categorías de Aristóteles</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m5-1')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m5-1')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Aristóteles fue el primero en sistematizar las categorías del ser en su obra <em>«Categorías»</em>. Para él, <strong>el ser se dice de muchas maneras</strong>, pero la primera y fundamental es la <strong>sustancia (ousia)</strong>. Las diez categorías son:</p>
+            <ul>
+                <li><strong>Sustancia (ousia):</strong> lo que existe por sí mismo. Ej.: «Sócrates», «caballo».</li>
+                <li><strong>Cantidad:</strong> extensión o número. Ej.: «dos metros», «veinte».</li>
+                <li><strong>Cualidad:</strong> modo de ser. Ej.: «blanco», «inteligente».</li>
+                <li><strong>Relación:</strong> referencia a otro. Ej.: «mayor que», «igual a».</li>
+                <li><strong>Lugar, tiempo, posición, estado, acción, pasión.</strong></li>
+            </ul>
+            <div class="callout">
+                <p><strong>Importancia filosófica:</strong> las categorías aristotélicas constituyen el primer intento sistemático de clasificar los modos fundamentales en que algo puede ser dicho o pensado. Son, en cierto modo, la gramática profunda del ser.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m5-2">
+    <div class="modal-box" id="box-m5-2">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">5.2</span>
+                <h2 class="modal-title">Las categorías de Kant</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m5-2')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m5-2')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Kant reinterpreta las categorías como <strong>«conceptos puros del entendimiento»</strong>, formas <em>a priori</em> con las que estructuramos la experiencia. No son propiedades del ser en sí, sino <strong>de nuestra manera de conocer</strong>. Las agrupa en cuatro grupos: cantidad, cualidad, relación y modalidad.</p>
+
+            <div class="img-block">
+                <img src="img/img_p21_1.png" alt="Categorías de Kant — Cantidad">
+                <p class="img-caption">Tabla de las categorías de Kant: Cantidad</p>
+            </div>
+
+            <div class="img-block">
+                <img src="img/img_p21_2.png" alt="Categorías de Kant — Cualidad, Relación, Modalidad">
+                <p class="img-caption">Tabla de las categorías de Kant: Cualidad, Relación y Modalidad</p>
+            </div>
+
+            <p>El ejemplo clásico de Kant: por medio de los sentidos recibimos de un objeto una serie de impresiones desordenadas, que ubicamos en el espacio y el tiempo —obteniendo así una imagen o fenómeno—, pero para conocerlo debemos pensarlo, y el pensamiento se expresa mediante juicios organizados en estas categorías.</p>
+
+            <div class="callout">
+                <p><strong>La categoría más filosóficamente rica:</strong> la de <strong>causalidad</strong>. Hume la puso en duda, y precisamente eso despertó a Kant de su "sueño dogmático" y lo llevó a escribir la <em>Crítica de la Razón Pura</em>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m5-3">
+    <div class="modal-box" id="box-m5-3">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">5.3</span>
+                <h2 class="modal-title">Modos de ser</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m5-3')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m5-3')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Más allá de las categorías, la metafísica distingue distintos <strong>modos de ser o tipos de existencia</strong>:</p>
+            <ul>
+                <li><strong>Existencia actual:</strong> lo que existe en el tiempo y el espacio, empíricamente verificable.</li>
+                <li><strong>Existencia posible:</strong> lo que podría existir, no contradictorio, aunque no actualizado.</li>
+                <li><strong>Existencia necesaria:</strong> lo que no puede no existir (solo Dios en la metafísica clásica).</li>
+                <li><strong>Existencia ideal o abstracta:</strong> los entes matemáticos, los conceptos universales.</li>
+            </ul>
+            <div class="callout">
+                <p><strong>Reflexión:</strong> ¿En qué modo existe el número 7? No ocupa lugar en el espacio, no tiene masa, no surgió en el tiempo... y sin embargo parece real, necesario e independiente de que alguien lo piense. Esta pregunta resume el misterio de la existencia de los entes abstractos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 6                                           -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m6-1">
+    <div class="modal-box" id="box-m6-1">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">6.1</span>
+                <h2 class="modal-title">El problema de los universales</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m6-1')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m6-1')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Cuando hablo de <strong>«el caballo»</strong> en general, ¿a qué me estoy refiriendo? Todos los caballos concretos son distintos. ¿Existe algo llamado «caballeidad» que sea real, o es solo una palabra conveniente?</p>
+            <p>Este problema, que parece abstracto, tiene enormes consecuencias: afecta a la posibilidad del conocimiento científico (que versa sobre lo general, no sobre individuos concretos), a la ética (¿existe la justicia en sí?) y a la teología (¿cómo puede «bien», «uno», «ser» predicarse de Dios?).</p>
+            <div class="callout">
+                <p><strong>Las tres grandes posiciones:</strong> <em>Realismo</em> (los universales existen independientemente), <em>Nominalismo</em> (los universales son solo palabras), <em>Conceptualismo</em> (los universales son conceptos mentales sin existencia independiente).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m6-2">
+    <div class="modal-box" id="box-m6-2">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">6.2</span>
+                <h2 class="modal-title">El realismo de los universales</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m6-2')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m6-2')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Los realistas defienden que los universales tienen <strong>existencia real, independiente de las cosas concretas y de las mentes</strong>:</p>
+            <ul>
+                <li><strong>Platón:</strong> los universales son las Ideas, realidades perfectas y eternas que existen en el mundo inteligible. Las cosas concretas son copias imperfectas de las Ideas.</li>
+                <li><strong>Realismo moderado (Aristóteles, Tomás de Aquino):</strong> los universales existen, pero no separados de las cosas, sino en ellas. La forma «caballo» existe realmente en cada caballo concreto.</li>
+            </ul>
+            <div class="callout">
+                <p><strong>Distinción clave:</strong> el realismo exagerado de Platón sitúa los universales <em>ante rem</em> (antes de las cosas, en un mundo separado). El realismo moderado los sitúa <em>in re</em> (en las cosas mismas). Ambos coinciden en que los universales son reales, pero difieren en cómo y dónde existen.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m6-3">
+    <div class="modal-box" id="box-m6-3">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">6.3</span>
+                <h2 class="modal-title">El nominalismo</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m6-3')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m6-3')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Los nominalistas defienden que los universales son solo <strong>nombres (voces)</strong>, palabras que usamos para agrupar cosas similares, pero sin existencia real independiente:</p>
+            <ul>
+                <li><strong>Roscelin (s. XI):</strong> Los universales son solo «soplos de voz» (<em>flatus vocis</em>), puras convenciones lingüísticas.</li>
+                <li><strong>Guillermo de Ockham (s. XIV):</strong> Los universales son conceptos mentales útiles, pero no corresponden a ninguna realidad externa. Solo existen los individuos concretos.</li>
+            </ul>
+            <div class="callout">
+                <p><strong>La navaja de Ockham:</strong> «No hay que multiplicar los entes sin necesidad». Si podemos explicar el conocimiento sin recurrir a universales reales, no debemos postularlos. El nominalismo es, en cierto sentido, el principio de parsimonia aplicado a la ontología.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m6-4">
+    <div class="modal-box" id="box-m6-4">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">6.4</span>
+                <h2 class="modal-title">El conceptualismo</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m6-4')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m6-4')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Una posición intermedia: los universales no tienen existencia real independiente (como dice el realismo), pero tampoco son meros sonidos (como dice el nominalismo radical). Son <strong>conceptos mentales</strong> que la mente forma al abstraer las características comunes de las cosas.</p>
+            <p><strong>Locke, Hume:</strong> los conceptos generales son ideas abstractas formadas por la mente a partir de la experiencia.</p>
+
+            <h3>La distinción clave: ¿qué hace la mente exactamente?</h3>
+
+            <h4>a) El Conceptualismo (Locke, Hume)</h4>
+            <p>La mente <em>abstrae</em> características comunes que realmente están en las cosas y forma un concepto general que las representa. El concepto representa algo que de algún modo está en las cosas: hay una base objetiva en la realidad que justifica la abstracción. Las semejanzas son reales aunque el universal no exista separado.</p>
+
+            <h4>b) El Nominalismo de Ockham</h4>
+            <p>La mente no abstrae nada real. El universal es simplemente un <em>signo mental</em> (terminus mentis) que usamos para referirnos cómodamente a varios individuos a la vez.</p>
+
+            <div class="callout">
+                <p><strong>En síntesis:</strong> el conceptualismo salva el conocimiento (podemos conocer lo general) sin comprometerse con la existencia de realidades universales separadas. Es la posición adoptada por muchos empiristas modernos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 7                                           -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m7-1">
+    <div class="modal-box" id="box-m7-1">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">7.1</span>
+                <h2 class="modal-title">El dualismo en Occidente</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m7-1')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m7-1')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>El dualismo es la posición que afirma que la realidad está constituida por <strong>dos principios, sustancias o dimensiones fundamentalmente distintas e irreductibles</strong> entre sí. En la filosofía occidental encontramos varias versiones:</p>
+            <ul>
+                <li><strong>Platón:</strong> dualismo ontológico entre el mundo de las Ideas (eterno, inmaterial, verdadero) y el mundo sensible (temporal, material, ilusorio).</li>
+                <li><strong>Descartes:</strong> dualismo entre la <em>res cogitans</em> (sustancia pensante, la mente) y la <em>res extensa</em> (sustancia material, el cuerpo). Estas dos sustancias son radicalmente distintas e independientes.</li>
+                <li><strong>Kant:</strong> dualismo epistemológico entre el fenómeno (lo conocible) y el noúmeno (la cosa en sí, incognoscible).</li>
+            </ul>
+            <div class="callout">
+                <p><strong>El problema del dualismo:</strong> si existen dos principios radicalmente distintos, ¿cómo se relacionan? ¿Cómo interactúan la mente y el cuerpo? ¿Cómo puede lo espiritual actuar sobre lo material? Este es el talón de Aquiles de toda posición dualista.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m7-2">
+    <div class="modal-box" id="box-m7-2">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">7</span>
+                <h2 class="modal-title">El Yin y el Yang: dualismo en Oriente</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m7-2')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m7-2')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>El <strong>Taoísmo</strong> presenta una versión del dualismo radicalmente distinta a la occidental: el Yin y el Yang no son exactamente un dualismo de opuestos irreconciliables, sino <strong>complementarios e interdependientes</strong>. Lo femenino y lo masculino, lo oscuro y lo claro, son aspectos del mismo Tao.</p>
+
+            <div class="callout">
+                <p><strong>La diferencia crucial con el dualismo occidental:</strong> mientras Descartes concibe mente y cuerpo como sustancias <em>radicalmente distintas e independientes</em> (con el consiguiente problema de cómo interactúan), el Taoísmo concibe el Yin y el Yang como <em>aspectos complementarios de una misma realidad</em>. No hay separación radical, sino tensión creadora.</p>
+            </div>
+
+            <p>El dualismo plantea siempre el mismo problema: si existen dos principios radicalmente distintos, ¿cómo se relacionan? ¿Cómo interactúan la mente y el cuerpo? ¿Cómo puede lo espiritual actuar sobre lo material?</p>
+            <p>La filosofía oriental ofrece una respuesta diferente: la dualidad no es una separación, sino una <strong>danza de opuestos complementarios</strong> que se definen mutuamente y se transforman el uno en el otro sin cesar.</p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Metafísica y Filosofía de la Mente · <a href="index.html">Volver al índice</a> · Francisco Jiménez · IES Alquipir, Cehegín</p>
+</footer>
+
+<script>
+    function openModal(id) {
+        document.getElementById(id).classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    function toggleFullscreen(boxId) {
+        document.getElementById(boxId).classList.toggle('fullscreen');
+    }
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) closeModal(this.id);
+        });
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach(m => closeModal(m.id));
+        }
+    });
+</script>
+</body>
+</html>

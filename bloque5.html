@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloque V: El Problema Mente-Cuerpo — Metafísica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary:#FAF9F5; --bg-secondary:#F0EDE6; --bg-card:#FFFFFF;
+            --text-primary:#2D2B28; --text-secondary:#6B6560; --text-tertiary:#9B9590;
+            --accent:#B03028; --accent-light:rgba(176,48,40,0.08);
+            --border:rgba(0,0,0,0.07); --border-hover:rgba(0,0,0,0.15);
+            --shadow-md:0 3px 12px rgba(0,0,0,0.07),0 1px 3px rgba(0,0,0,0.04);
+            --radius:14px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'DM Sans',-apple-system,sans-serif; background:var(--bg-primary); color:var(--text-primary); line-height:1.6; font-size:16px; }
+
+        .header { background:var(--bg-primary); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; backdrop-filter:blur(12px); }
+        .header-inner { max-width:1280px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+        .logo-area { display:flex; align-items:center; gap:12px; }
+        .logo-icon { width:34px; height:34px; background:var(--accent); border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:15px; }
+        .logo-text { font-family:'Instrument Serif',Georgia,serif; font-size:20px; color:var(--text-primary); letter-spacing:-0.02em; }
+        .back-btn {
+            display:inline-flex; align-items:center; gap:7px;
+            background:var(--bg-secondary); color:var(--text-secondary);
+            padding:7px 16px; border-radius:20px; font-size:13px; font-weight:500;
+            text-decoration:none; border:1px solid var(--border); transition:all 0.2s;
+        }
+        .back-btn:hover { background:var(--accent-light); color:var(--accent); border-color:var(--accent); }
+
+        .bloque-hero { max-width:1280px; margin:0 auto; padding:44px 20px 30px; }
+        .bloque-num { font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); opacity:0.7; margin-bottom:8px; }
+        .bloque-title { font-family:'Instrument Serif',Georgia,serif; font-size:clamp(28px,5vw,52px); font-weight:400; line-height:1.1; letter-spacing:-0.02em; margin-bottom:14px; }
+        .bloque-desc { color:var(--text-secondary); font-size:16px; max-width:700px; line-height:1.7; }
+        .sh-rule-row { display:flex; align-items:center; gap:12px; margin:30px 0; }
+        .sh-rule { flex:1; height:1.5px; background:var(--accent); opacity:0.25; }
+        .sh-gem { font-size:9px; color:var(--accent); opacity:0.5; }
+
+        .main { max-width:1280px; margin:0 auto; padding:0 20px 80px; }
+
+        .section-block { margin-bottom:52px; }
+        .section-num { font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); opacity:0.65; margin-bottom:5px; }
+        .section-title { font-family:'Instrument Serif',Georgia,serif; font-size:26px; font-weight:400; margin-bottom:12px; }
+        .section-intro { color:var(--text-secondary); font-size:15px; line-height:1.75; margin-bottom:20px; max-width:820px; }
+
+        .subsec-buttons { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+        .subsec-btn {
+            display:inline-flex; align-items:center; gap:8px;
+            background:var(--bg-card); border:1px solid var(--border);
+            border-radius:10px; padding:10px 18px; cursor:pointer;
+            font-family:'DM Sans',sans-serif; font-size:14px; font-weight:500;
+            color:var(--text-primary); transition:all 0.2s; text-align:left;
+        }
+        .subsec-btn:hover { background:var(--accent-light); border-color:var(--accent); color:var(--accent); box-shadow:var(--shadow-md); transform:translateY(-1px); }
+        .subsec-btn .btn-icon { font-size:16px; }
+        .subsec-btn .btn-arrow { font-size:12px; opacity:0.4; margin-left:4px; }
+
+        .modal-overlay {
+            display:none; position:fixed; inset:0;
+            background:rgba(0,0,0,0.45); z-index:1000;
+            align-items:center; justify-content:center;
+            padding:20px; backdrop-filter:blur(4px);
+        }
+        .modal-overlay.active { display:flex; }
+        .modal-box {
+            background:#fff; border-radius:var(--radius);
+            max-width:760px; width:100%;
+            max-height:88vh; display:flex; flex-direction:column;
+            box-shadow:0 20px 60px rgba(0,0,0,0.2);
+            transition:all 0.3s ease; position:relative;
+        }
+        .modal-box.fullscreen { max-width:100%; max-height:100vh; border-radius:0; position:fixed; inset:0; }
+        .modal-header {
+            padding:18px 20px 14px; border-bottom:1px solid var(--border);
+            display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-shrink:0;
+        }
+        .modal-header-left { display:flex; flex-direction:column; gap:4px; }
+        .modal-num { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); opacity:0.7; }
+        .modal-title { font-family:'Instrument Serif',Georgia,serif; font-size:22px; font-weight:400; line-height:1.3; }
+        .modal-actions { display:flex; gap:6px; flex-shrink:0; }
+        .modal-btn {
+            width:32px; height:32px; border:1px solid var(--border); border-radius:8px;
+            background:var(--bg-secondary); cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            font-size:14px; color:var(--text-secondary); transition:all 0.18s;
+        }
+        .modal-btn:hover { background:var(--accent-light); border-color:var(--accent); color:var(--accent); }
+        .modal-body {
+            padding:22px 24px 28px; overflow-y:auto; flex:1;
+            font-size:15px; line-height:1.75; color:var(--text-primary);
+        }
+        .modal-body h3 { font-family:'Instrument Serif',Georgia,serif; font-size:19px; font-weight:400; color:var(--accent); margin:22px 0 10px; }
+        .modal-body h3:first-child { margin-top:0; }
+        .modal-body h4 { font-size:14px; font-weight:600; color:var(--text-primary); margin:18px 0 8px; text-transform:uppercase; letter-spacing:0.06em; }
+        .modal-body p { margin-bottom:12px; color:var(--text-secondary); }
+        .modal-body p:last-child { margin-bottom:0; }
+        .modal-body strong { color:var(--text-primary); font-weight:600; }
+        .modal-body em { font-style:italic; }
+        .modal-body ul, .modal-body ol { padding-left:22px; margin-bottom:12px; color:var(--text-secondary); }
+        .modal-body li { margin-bottom:6px; }
+        .modal-body blockquote {
+            border-left:3px solid var(--accent); padding:10px 16px;
+            margin:16px 0; background:var(--bg-secondary); border-radius:0 8px 8px 0;
+            font-style:italic; color:var(--text-secondary); font-size:14px;
+        }
+        .modal-body .tabla-container { overflow-x:auto; margin:16px 0; }
+        .modal-body table { width:100%; border-collapse:collapse; font-size:13px; }
+        .modal-body th { background:var(--bg-secondary); font-weight:600; padding:8px 12px; text-align:left; border:1px solid var(--border); }
+        .modal-body td { padding:7px 12px; border:1px solid var(--border); color:var(--text-secondary); }
+        .modal-body .img-block { text-align:center; margin:18px 0; }
+        .modal-body .img-block img { max-width:100%; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+        .modal-body .img-caption { font-size:12px; color:var(--text-tertiary); margin-top:6px; font-style:italic; }
+        .modal-body .callout {
+            background:var(--accent-light); border:1px solid rgba(176,48,40,0.2);
+            border-radius:10px; padding:14px 16px; margin:16px 0;
+        }
+        .modal-body .callout strong { color:var(--accent); }
+
+        .footer { max-width:1280px; margin:0 auto; padding:24px 20px; border-top:1px solid var(--border); text-align:center; }
+        .footer p { font-size:13px; color:var(--text-tertiary); }
+        .footer a { color:var(--accent); text-decoration:none; }
+
+        @media(max-width:600px){
+            .modal-box { max-height:95vh; }
+            .subsec-buttons { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">φ</div>
+            <span class="logo-text">Metafísica y Filosofía de la Mente</span>
+        </div>
+        <a class="back-btn" href="index.html">← Volver al índice</a>
+    </div>
+</header>
+
+<div class="bloque-hero">
+    <p class="bloque-num">Bloque V</p>
+    <h1 class="bloque-title">El Problema Mente-Cuerpo</h1>
+    <p class="bloque-desc">La relación entre cerebro y mente, las grandes teorías filosóficas sobre la conciencia, el debate en torno a la inteligencia artificial y el programa neurofilosófico.</p>
+    <div class="sh-rule-row">
+        <span class="sh-gem">◆</span><span class="sh-rule"></span>
+        <span class="sh-gem">◇</span><span class="sh-rule"></span>
+        <span class="sh-gem">◆</span><span class="sh-rule"></span>
+        <span class="sh-gem">◇</span><span class="sh-rule"></span>
+        <span class="sh-gem">◆</span>
+    </div>
+</div>
+
+<main class="main">
+
+    <!-- ===== SECCIÓN 11 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 11</p>
+        <h2 class="section-title">Introducción: La antropología filosófica</h2>
+        <p class="section-intro">La antropología filosófica analiza aquello que constituye de manera fundamental al ser humano: <strong>la consciencia</strong>. En otras palabras, se pregunta: <em>¿qué es el ser humano?</em></p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m11-1')">
+                <span class="btn-icon">🧬</span>
+                <span class="btn-label">11 Los tres grandes problemas de la antropología filosófica</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SECCIÓN 12 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 12</p>
+        <h2 class="section-title">El problema mente-cerebro</h2>
+        <p class="section-intro">La relación cuerpo-alma o cuerpo-espíritu ha sido siempre motivo de interés en la historia del pensamiento. En la actualidad, con los términos <strong>cerebro-mente</strong>, continúa siendo fuente de reflexión filosófica y debate.</p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m12-1')">
+                <span class="btn-icon">🔬</span>
+                <span class="btn-label">12.1 Por qué es importante este problema</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SECCIÓN 13 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 13</p>
+        <h2 class="section-title">Teorías sobre la relación mente-cerebro</h2>
+        <p class="section-intro">Los filósofos se han dividido entre quienes defienden que mente y cerebro son <strong>una sola realidad material</strong> (monistas), y quienes afirman que son <strong>dos realidades distintas</strong> (dualistas). Dentro de cada campo hay posiciones con matices muy diferentes.</p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m13-mat')">
+                <span class="btn-icon">⚗️</span>
+                <span class="btn-label">13.1.1 Materialismo fisicalista</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m13-emer')">
+                <span class="btn-icon">🌱</span>
+                <span class="btn-label">13.1.2 Materialismo emergentista</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m13-mit')">
+                <span class="btn-icon">🏺</span>
+                <span class="btn-label">13.2.1 Dualismo mítico-religioso griego</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m13-plat')">
+                <span class="btn-icon">💡</span>
+                <span class="btn-label">13.2.2 El dualismo platónico</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m13-aris')">
+                <span class="btn-icon">🏛️</span>
+                <span class="btn-label">13.2.3 El hilemorfismo aristotélico</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m13-des')">
+                <span class="btn-icon">🪞</span>
+                <span class="btn-label">13.2.4 El dualismo cartesiano</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m13-ecc')">
+                <span class="btn-icon">🧠</span>
+                <span class="btn-label">13.2.5 El dualismo interaccionista de Eccles</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m13-pop')">
+                <span class="btn-icon">🌐</span>
+                <span class="btn-label">13.2.6 El interaccionismo emergentista de Popper</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SECCIÓN 15 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 15</p>
+        <h2 class="section-title">La filosofía de la mente y el debate en torno a la inteligencia artificial</h2>
+        <p class="section-intro">La filosofía de la mente analiza la naturaleza de los estados mentales, la conciencia y su relación con los procesos cerebrales. El auge de la <strong>inteligencia artificial (IA)</strong> ha renovado este debate con una intensidad sin precedentes.</p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m15-1')">
+                <span class="btn-icon">🤖</span>
+                <span class="btn-label">15.1 El test de Turing</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m15-2')">
+                <span class="btn-icon">💬</span>
+                <span class="btn-label">Problemas filosóficos actuales de la IA</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SECCIÓN 16 ===== -->
+    <div class="section-block">
+        <p class="section-num">Sección 16</p>
+        <h2 class="section-title">Neurofilosofía</h2>
+        <p class="section-intro">La neurofilosofía es una disciplina que surge en la segunda mitad del s. XX, en la intersección entre la <strong>neurociencia y la filosofía</strong>. Su objetivo es utilizar los conocimientos empíricos sobre el cerebro para iluminar los problemas filosóficos clásicos sobre la mente.</p>
+        <div class="subsec-buttons">
+            <button class="subsec-btn" onclick="openModal('m16-1')">
+                <span class="btn-icon">🔭</span>
+                <span class="btn-label">16.1 El programa neurofilosófico (Patricia Churchland)</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+            <button class="subsec-btn" onclick="openModal('m16-2')">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-label">16.2 Hallazgos neurocientíficos relevantes</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </div>
+
+</main>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 11                                          -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m11-1">
+    <div class="modal-box" id="box-m11-1">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">11</span>
+                <h2 class="modal-title">Los tres grandes problemas de la antropología filosófica</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m11-1')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m11-1')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Esta preocupación por la realidad humana puede desglosarse en tres grandes problemas:</p>
+            <ul>
+                <li><strong>El problema mente-cerebro:</strong> ¿Es la consciencia un fenómeno puramente material y biológico, o para explicarla es necesario recurrir a una instancia inmaterial (alma)? ¿Cómo puede vincularse el cerebro con la mente?</li>
+                <li><strong>El problema de la libertad:</strong> Si somos conscientes, ¿somos libres? ¿Qué significa la libertad frente al determinismo?</li>
+                <li><strong>El problema razón-pasión:</strong> Los seres humanos somos racionales, pero también apasionados. ¿Qué papel juegan los sentimientos en nuestra conducta?</li>
+            </ul>
+            <div class="callout">
+                <p><strong>El hilo conductor del Bloque V</strong> es el primero de estos problemas: la relación mente-cerebro. Pero los tres están profundamente interconectados. Sin resolver el problema de la conciencia, no podemos responder de manera sólida a las preguntas sobre la libertad o sobre el papel de las emociones.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 12                                          -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m12-1">
+    <div class="modal-box" id="box-m12-1">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">12.1</span>
+                <h2 class="modal-title">Por qué es importante este problema</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m12-1')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m12-1')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>El ser humano se percibe realizando acciones muy diversas: anda, come, siente, imagina, recuerda, piensa, es consciente de sí mismo. De estas acciones, algunas las comparte con los animales, pero el pensamiento y la autoconciencia parecen específicamente humanos. Esto nos lleva a preguntar:</p>
+            <ul>
+                <li>¿Pueden tener un origen único acciones tan distintas como andar e imaginar?</li>
+                <li>¿Puede el cuerpo material realizar acciones tan elevadas como pensar o ser transparente para sí mismo?</li>
+                <li>¿Cómo puede un fragmento de materia (el cerebro) producir fenómenos mentales como la memoria o el lenguaje?</li>
+                <li>¿Cómo puede transformarse una reacción química o bioeléctrica en sentimiento?</li>
+            </ul>
+            <div class="callout">
+                <p>Sabemos que el cerebro es indispensable para el funcionamiento del psiquismo humano. Pero ¿es la actividad cerebral la que origina nuestro psiquismo, o el cerebro es un instrumento del que se sirve una entidad superior —la mente—?</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 13                                          -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m13-mat">
+    <div class="modal-box" id="box-m13-mat">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">13.1.1</span>
+                <h2 class="modal-title">Materialismo fisicalista (Fisicalismo)</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m13-mat')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m13-mat')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>El monismo defiende que <strong>solo existe una realidad fundamental</strong>. En su versión materialista, esa realidad es la materia. Sus antecedentes en filosofía antigua son los atomistas:</p>
+            <ul>
+                <li><strong>Demócrito (s. V-IV a.C.):</strong> todo está compuesto de átomos materiales indivisibles. El alma también es atómica: compuesta de átomos más sutiles, pero siempre materiales. Al morir el individuo, los átomos se dispersan.</li>
+                <li><strong>Epicuro (s. III a.C.) y Lucrecio (s. I a.C.):</strong> continúan la tradición atomista.</li>
+                <li><strong>En la filosofía moderna:</strong> T. Hobbes (s. XVII) y P.K. Feyerabend (s. XX).</li>
+            </ul>
+            <p>Los partidarios del monismo materialista mantienen que si toda la realidad es de índole material, cualquier fenómeno —incluso los producidos por el cerebro— se reduce a materia. Para comprender la realidad no hay necesidad de recurrir a ninguna realidad espiritual independiente.</p>
+            <p>Esta explicación es <strong>mecanicista</strong>: considera que el mundo y el cerebro funcionan como las máquinas; los procesos cerebrales pueden reducirse a sus elementos más simples sin que aparezca ninguno que no sea material.</p>
+            <div class="callout">
+                <p>Las posturas <strong>reduccionistas</strong> consideran que la distinción mente/cerebro se debe a la insuficiencia actual de nuestros conocimientos, pero que el desarrollo científico futuro permitirá reducir los fenómenos mentales a fenómenos puramente físicos o biológicos del cerebro.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m13-emer">
+    <div class="modal-box" id="box-m13-emer">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">13.1.2</span>
+                <h2 class="modal-title">Materialismo emergentista</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m13-emer')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m13-emer')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>El monismo emergentista mantiene (igual que el reduccionista) que todos los estados o procesos mentales son estados del sistema nervioso central. Pero se diferencia en algo esencial:</p>
+            <ul>
+                <li>No considera el cerebro como una máquina (sistema estático).</li>
+                <li>Sostiene que es un <strong>biosistema dinámico</strong> basado en el sistema nervioso central, que no se puede reducir a las células que lo componen (neuronas) ni a sus propiedades físicas.</li>
+            </ul>
+            <p>El emergentismo articula su teoría en torno a dos conceptos clave:</p>
+            <ul>
+                <li><strong>Totalidad sistémica:</strong> el cerebro es un biosistema material compuesto de moléculas o campos interactivos neuronales. La totalidad sistémica no es equivalente a sus elementos ni se reduce a ellos.</li>
+                <li><strong>Emergencia:</strong> aparición de una realidad o cualidad con rasgos nuevos. Lo específico de estos rasgos es que solo son propios del nuevo sistema como totalidad y no se pueden dar en sus componentes aislados.</li>
+            </ul>
+            <p>El emergentismo describe la realidad en tres niveles: nivel físico-químico, nivel biológico y nivel psíquico.</p>
+            <p>En los inicios de la historia cósmica solo existía una realidad físico-química. Hace unos 3.600 millones de años, esa realidad se organizó en estructuras más complejas dando origen a los seres vivos. Con el tiempo, al alcanzar el sistema nervioso un cierto nivel de desarrollo, apareció lo psíquico. El psiquismo humano no es otra cosa que el psiquismo animal evolucionado.</p>
+            <blockquote>«No se puede desprender la mente del cerebro, del mismo modo que no se puede disociar el caminar de las piernas. Sin cerebro vivo y despierto no hay mente; sin cerebro sano no hay mente sana.» — Mario Bunge, <em>Mente y sociedad</em></blockquote>
+            <div class="callout">
+                <p><strong>Un ejemplo clásico:</strong> Una sola neurona ni siente, ni piensa, ni ve; pero 10.000 millones de neuronas acopladas y cooperando entre sí producen lo sorprendentemente nuevo: lo psíquico o mental. Del mismo modo, el H₂O tiene propiedades (apagar el fuego) que ni el H ni el O tienen por separado.</p>
+                <p><strong>Defensores del emergentismo:</strong> Darwin, Ramón y Cajal, Mario Bunge, Pedro Laín Entralgo.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m13-mit">
+    <div class="modal-box" id="box-m13-mit">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">13.2.1</span>
+                <h2 class="modal-title">El dualismo mítico-religioso en la Grecia arcaica</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m13-mit')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m13-mit')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Según las teorías dualistas, el ser humano no puede reducirse ni a espíritu solo ni a materia sola: es un <strong>compuesto de dos elementos</strong>, «mente» y «cerebro» (o «cuerpo» y «alma»), que son dos sustancias diferentes e independientes.</p>
+            <ul>
+                <li><strong>Homero (ss. IX-VIII a.C.):</strong> El término «psyché» designa el aliento vital que tras la muerte del ser humano vaga errante por el Hades. La sepultura con objetos personales sugiere una continuidad más allá de la muerte.</li>
+                <li><strong>Orfismo (ss. VII-V a.C.):</strong> El alma es pura y divina, pero está aprisionada en el cuerpo. Mediante la purificación y la «metempsicosis» (reencarnación), el alma puede liberarse del ciclo de muertes y volver a su ámbito divino. Esta concepción influyó en Pitágoras y Platón.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m13-plat">
+    <div class="modal-box" id="box-m13-plat">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">13.2.2</span>
+                <h2 class="modal-title">El dualismo platónico</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m13-plat')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m13-plat')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Para Platón, el ser humano que vemos en este mundo es un compuesto de cuerpo y alma, pero esa unión es un mero accidente. <strong>El verdadero ser humano es su alma</strong>:</p>
+            <ul>
+                <li>El alma es inmortal, inmaterial y ya existía antes de unirse al cuerpo. Su función es el conocimiento; tiende al mundo de las Ideas.</li>
+                <li>El cuerpo es material y mortal: una prisión en la que el alma está encerrada durante esta vida.</li>
+            </ul>
+            <p>En el <em>Fedón</em>, Platón argumenta la inmortalidad del alma mediante la teoría de la <strong>anamnesis</strong> (el saber es recordar ideas ya contempladas antes de nacer) y la <strong>metempsícosis</strong> (transmigración del alma).</p>
+            <div class="callout">
+                <p><strong>La alegoría de la caverna</strong> (República, Libro VII) expresa esta misma intuición: los prisioneros encadenados en la caverna (el alma encerrada en el cuerpo sensible) solo ven sombras de la realidad verdadera (el mundo de las Ideas, accesible solo al alma liberada mediante la filosofía).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m13-aris">
+    <div class="modal-box" id="box-m13-aris">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">13.2.3</span>
+                <h2 class="modal-title">El hilemorfismo aristotélico</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m13-aris')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m13-aris')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Aristóteles se opone al dualismo platónico: alma y cuerpo no son dos sustancias separadas, sino <strong>dos principios complementarios de una única realidad</strong>:</p>
+            <ul>
+                <li>El cuerpo es la materia (<em>hyle</em>): base material, potencia.</li>
+                <li>El alma es la forma (<em>morphé</em>): acto, perfección. Es la forma sustancial del cuerpo.</li>
+            </ul>
+            <p>Sin embargo, Aristóteles distingue un <strong>nous</strong> (intelecto) activo en el alma humana que sería separable del cuerpo e inmortal. Esta línea la desarrollará Tomás de Aquino en el s. XIII, combinando aristotelismo con fe cristiana.</p>
+            <div class="callout">
+                <p><strong>La diferencia con Platón:</strong> para Platón, el alma puede existir perfectamente sin el cuerpo (es su estado natural). Para Aristóteles, el alma es la forma del cuerpo: sin el cuerpo, no hay alma (salvo el intelecto activo, que es una excepción). El hilemorfismo hace del ser humano una unidad mucho más íntima que el dualismo platónico.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m13-des">
+    <div class="modal-box" id="box-m13-des">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">13.2.4</span>
+                <h2 class="modal-title">El dualismo cartesiano</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m13-des')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m13-des')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>René Descartes (1596-1650) formuló el dualismo más influyente de la filosofía moderna. El ser humano está compuesto por la unión de dos sustancias completamente distintas:</p>
+            <ul>
+                <li><strong>Res extensa:</strong> el cuerpo, la materia. Se caracteriza por la extensión y los procesos mecánicos. Funciona como una máquina.</li>
+                <li><strong>Res cogitans:</strong> el alma, la mente. Es sustancia pensante, de naturaleza espiritual. Escapa a las leyes mecánicas.</li>
+            </ul>
+            <blockquote>«Yo soy sólo una cosa que piensa y no extensa; mientras que mi cuerpo es sólo una cosa extensa y no pensante. Es cierto que mi alma es enteramente distinta de mi cuerpo y puede existir sin él.» — Descartes, <em>Meditaciones metafísicas</em></blockquote>
+            <p>Descartes sitúa en la <strong>glándula pineal</strong> el punto de interacción entre las dos sustancias. Este «dualismo interaccionista» crea el problema clásico: si mente y materia son radicalmente distintas, ¿cómo pueden influirse mutuamente?</p>
+            <div class="callout">
+                <p><strong>El problema mente-cuerpo en Descartes:</strong> si la mente no tiene extensión (no ocupa lugar en el espacio) y el cuerpo sí, ¿cómo puede la mente mover el cuerpo? ¿Cómo puede el dolor (físico) llegar a la mente? Este problema, llamado «el problema de la interacción», es el talón de Aquiles del dualismo cartesiano y ha ocupado a los filósofos desde el s. XVII hasta hoy.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m13-ecc">
+    <div class="modal-box" id="box-m13-ecc">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">13.2.5</span>
+                <h2 class="modal-title">El dualismo interaccionista de John Eccles</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m13-ecc')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m13-ecc')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>El neurofisiólogo John C. Eccles (s. XX) defiende que mente y cerebro son dos realidades distintas, aduciendo varios argumentos:</p>
+            <ul>
+                <li><strong>El carácter unitario de la experiencia:</strong> yo soy el único portador de todas mis experiencias (conciencia subjetiva).</li>
+                <li><strong>La voluntariedad de la acción:</strong> mi deseo de mover el brazo (estado mental) es quien mueve el brazo (cuerpo). Debe existir una mente que controle el cerebro.</li>
+                <li><strong>La peculiaridad de la memoria humana</strong> y su conexión con el lenguaje.</li>
+            </ul>
+            <p>Eccles propone que en las sinapsis interneuronales de la corteza cerebral (entre «dendronas» y «psiconas») se produce la interacción entre lo físico y lo mental.</p>
+            <div class="callout">
+                <p><strong>El valor de la posición de Eccles:</strong> siendo un neurofisiólogo de primer nivel (Premio Nobel de Medicina 1963), su defensa del dualismo tiene un peso especial. Eccles conocía el cerebro mejor que nadie y aun así defendía que la conciencia no puede reducirse a procesos cerebrales.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m13-pop">
+    <div class="modal-box" id="box-m13-pop">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">13.2.6</span>
+                <h2 class="modal-title">El interaccionismo emergentista de Karl Popper</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m13-pop')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m13-pop')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Karl Popper intenta superar el debate entre monismo y dualismo. Por un lado, afirma la existencia de actos mentales y su peculiaridad (cercano al dualismo). Por otro, considera la mente un producto evolutivo emergente del cerebro (cercano al monismo). Propone <strong>tres mundos que interactúan</strong>:</p>
+            <ul>
+                <li><strong>Mundo 1:</strong> los cuerpos físicos observables.</li>
+                <li><strong>Mundo 2:</strong> los estados mentales (experiencias, conciencia, disposiciones psicológicas).</li>
+                <li><strong>Mundo 3:</strong> los productos de la mente humana (teorías, instituciones, obras de arte, lenguaje).</li>
+            </ul>
+            <p>El problema mente-cerebro se sitúa en la relación entre el Mundo 1 y el Mundo 2. Ambas realidades son independientes pero guardan una estrecha relación interactiva.</p>
+            <div class="callout">
+                <p><strong>El Mundo 3 como novedad:</strong> la aportación más original de Popper es el Mundo 3. Las teorías científicas, las obras de arte, las instituciones políticas son «objetos» que no son materiales (no ocupan espacio) ni meramente subjetivos (existen independientemente de que alguien los piense en este momento). Es un tercer tipo de realidad que los dualismos clásicos ignoraban.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 15                                          -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m15-1">
+    <div class="modal-box" id="box-m15-1">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">15.1</span>
+                <h2 class="modal-title">El test de Turing</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m15-1')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m15-1')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Alan Turing (1950) propuso el «juego de la imitación»: si una máquina puede conversar de modo indistinguible a un ser humano, <strong>¿debería considerarse inteligente?</strong> Este test ha sido tanto celebrado como criticado.</p>
+
+            <div class="img-block">
+                <img src="img/img_p34_1.png" alt="Diagrama del test de Turing: Juez, Humano y Máquina">
+                <p class="img-caption">El test de Turing: el juez debe determinar quién es el humano y quién es la máquina mediante una conversación escrita</p>
+            </div>
+
+            <p>Turing evita la pregunta «¿qué es pensar?» —demasiado filosófica— y la sustituye por una pregunta funcional y observable: <em>Si se comporta como si pensara, ¿qué razón tenemos para decir que no piensa?</em></p>
+            <p>En síntesis: el test de Turing desplaza la pregunta del <strong>ser</strong> (¿qué es la inteligencia?) al <strong>hacer</strong> (¿se comporta inteligentemente?) — un giro pragmatista con enormes consecuencias para la filosofía de la mente y la IA actual.</p>
+
+            <h3>Las críticas principales</h3>
+            <h4>1. John Searle — La habitación china (1980)</h4>
+            <p>Entender el lenguaje no es lo mismo que procesarlo. Una máquina puede responder correctamente sin comprender nada.</p>
+            <p>Searle propuso el famoso experimento mental del «cuarto chino»: una persona encerrada en un cuarto sigue reglas para manipular símbolos chinos sin entender su significado: produce outputs correctos sin comprensión semántica. Searle concluye que los ordenadores manipulan símbolos sintácticamente pero no tienen comprensión semántica real.</p>
+
+            <h4>2. El funcionalismo (Putnam, Fodor)</h4>
+            <p>Defiende que los estados mentales se definen por su función (sus relaciones causales con inputs, outputs y otros estados mentales), no por su sustrato físico. Si así fuera, cualquier sistema que realice las funciones correctas podría tener estados mentales, incluida una IA.</p>
+            <p>La idea de Putnam es: <em>Lo que importa no es el sustrato (neuronas, silicio, lo que sea), sino que el sistema realice las funciones correctas.</em></p>
+
+            <h3>El debate IA débil vs. IA fuerte</h3>
+            <ul>
+                <li><strong>IA débil:</strong> las máquinas simulan la inteligencia pero no tienen mente, conciencia ni comprensión real. Son herramientas sofisticadas.</li>
+                <li><strong>IA fuerte:</strong> es teóricamente posible que una máquina tenga estados mentales genuinos, conciencia y comprensión. Si la mente es computación, un sistema computacional suficientemente complejo podría tener mente.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m15-2">
+    <div class="modal-box" id="box-m15-2">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">15</span>
+                <h2 class="modal-title">Problemas filosóficos actuales de la IA</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m15-2')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m15-2')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <ul>
+                <li>¿Pueden las máquinas tener experiencias subjetivas (<em>qualia</em>)?</li>
+                <li>¿Qué es la creatividad? ¿Puede una IA ser genuinamente creativa?</li>
+                <li>¿Es moralmente relevante el sufrimiento de una IA si ésta llegara a ser consciente?</li>
+                <li>¿Tiene sentido hablar de la responsabilidad moral de una IA?</li>
+            </ul>
+            <p>La IA actual (modelos de lenguaje, redes neuronales profundas) ha reavivado estos debates con nueva urgencia. La cuestión de la <strong>consciencia artificial</strong> es hoy uno de los problemas más vivos en filosofía de la mente.</p>
+            <div class="callout">
+                <p><strong>Los qualia:</strong> el término filosófico para referirse a las experiencias subjetivas en primera persona — el «cómo se siente» ver el rojo, sentir dolor, disfrutar de la música. El problema difícil de la conciencia (David Chalmers) pregunta: ¿por qué y cómo los procesos físicos del cerebro producen experiencia subjetiva? Esta pregunta parece resistir a toda explicación funcional o computacional.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  MODALES SECCIÓN 16                                          -->
+<!-- ============================================================ -->
+
+<div class="modal-overlay" id="m16-1">
+    <div class="modal-box" id="box-m16-1">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">16.1</span>
+                <h2 class="modal-title">El programa neurofilosófico (Patricia Churchland)</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m16-1')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m16-1')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>Patricia Churchland, en su obra <em>«Neurophilosophy»</em> (1986), propone que los problemas filosóficos sobre la mente deben abordarse con los métodos y resultados de la neurociencia. <strong>La filosofía no puede ignorar los datos sobre cómo funciona realmente el cerebro.</strong></p>
+            <div class="callout">
+                <p><strong>El eliminativismo:</strong> Churchland y su marido Paul Churchland van más lejos: proponen que el vocabulario de la psicología popular («creencias», «deseos», «intenciones») será eventualmente reemplazado por el vocabulario neurocientífico, del mismo modo que el vocabulario de la combustión (flogisto) fue reemplazado por el vocabulario de la química moderna (oxidación). Nuestros conceptos mentales ordinarios son una «teoría folk» que será superada.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="m16-2">
+    <div class="modal-box" id="box-m16-2">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-num">16.2</span>
+                <h2 class="modal-title">Hallazgos neurocientíficos relevantes</h2>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="toggleFullscreen('box-m16-2')" title="Pantalla completa">⛶</button>
+                <button class="modal-btn" onclick="closeModal('m16-2')" title="Cerrar">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <ul>
+                <li><strong>La localización cerebral de funciones</strong> (lenguaje, memoria, emociones) sugiere que los estados mentales tienen correlatos neurales precisos.</li>
+                <li><strong>Los experimentos de Benjamin Libet (años 80)</strong> mostraron que la actividad cerebral precede en milisegundos a la decisión consciente de actuar. ¿Implica esto que el libre albedrío es una ilusión?</li>
+                <li><strong>El estudio del caso de Phineas Gage (s. XIX):</strong> una varilla de hierro destruyó parte de su lóbulo frontal y transformó radicalmente su personalidad, mostrando la base neural del carácter y la moralidad.</li>
+                <li><strong>Las neuronas espejo</strong>, descubiertas en los 90, se activan tanto cuando realizamos una acción como cuando la observamos; podrían ser la base neural de la empatía.</li>
+            </ul>
+            <div class="callout">
+                <p><strong>Los experimentos de Libet y el libre albedrío:</strong> Libet midió que la «preparación» cerebral (readiness potential) para un movimiento voluntario comienza ~500 ms antes de que el sujeto sea consciente de haber decidido moverse. ¿Significa que el cerebro «decide» antes que la mente? Libet mismo propuso que quizá la conciencia actúa como «veto» en el último momento. El debate sobre las implicaciones filosóficas de este experimento continúa siendo muy activo.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Metafísica y Filosofía de la Mente · <a href="index.html">Volver al índice</a> · Francisco Jiménez · IES Alquipir, Cehegín</p>
+</footer>
+
+<script>
+    function openModal(id) {
+        document.getElementById(id).classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    function toggleFullscreen(boxId) {
+        document.getElementById(boxId).classList.toggle('fullscreen');
+    }
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) closeModal(this.id);
+        });
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach(m => closeModal(m.id));
+        }
+    });
+</script>
+</body>
+</html>

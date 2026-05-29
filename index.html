@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metafísica y Filosofía de la Mente — IES Alquipir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FAF9F5;
+            --bg-secondary: #F0EDE6;
+            --bg-card: #FFFFFF;
+            --text-primary: #2D2B28;
+            --text-secondary: #6B6560;
+            --text-tertiary: #9B9590;
+            --accent: #D97757;
+            --accent-light: rgba(217,119,87,0.08);
+            --border: rgba(0,0,0,0.07);
+            --border-hover: rgba(0,0,0,0.15);
+            --shadow-md: 0 3px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+            --radius: 14px;
+            --radius-sm: 8px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            font-size: 16px;
+        }
+        /* HEADER */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top:0; z-index:100;
+            backdrop-filter: blur(12px);
+        }
+        .header-inner {
+            max-width: 1280px; margin:0 auto;
+            padding: 15px 20px;
+            display:flex; align-items:center; justify-content:space-between;
+        }
+        .logo-area { display:flex; align-items:center; gap:12px; }
+        .logo-icon {
+            width:38px; height:38px; background:var(--accent);
+            border-radius:10px; display:flex; align-items:center;
+            justify-content:center; color:#fff; font-weight:700; font-size:17px;
+        }
+        .logo-text {
+            font-family:'Instrument Serif',Georgia,serif;
+            font-size:23px; color:var(--text-primary); letter-spacing:-0.02em;
+        }
+        .header-badge {
+            font-size:12px; color:var(--text-tertiary); background:var(--bg-secondary);
+            padding:4px 11px; border-radius:20px; font-weight:500;
+        }
+        /* HERO */
+        .hero {
+            max-width:1280px; margin:0 auto;
+            padding:60px 20px 20px;
+            display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+        }
+        .hero-text h1 {
+            font-family:'Instrument Serif',Georgia,serif;
+            font-size:clamp(32px,5vw,56px);
+            font-weight:400; line-height:1.1;
+            letter-spacing:-0.025em; margin-bottom:16px;
+        }
+        .hero-text h1 em { color:var(--accent); font-style:italic; }
+        .hero-text p {
+            color:var(--text-secondary); font-size:17px; line-height:1.75;
+            margin-bottom:10px;
+        }
+        .hero-tag {
+            display:inline-flex; align-items:center; gap:6px;
+            background:var(--accent-light); color:var(--accent);
+            padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600;
+            margin-top:8px;
+        }
+        .hero-img {
+            border-radius:var(--radius); overflow:hidden;
+            aspect-ratio:4/3;
+            background:#e8e4dc;
+            display:flex; align-items:center; justify-content:center;
+            position:relative;
+        }
+        .hero-img img {
+            width:100%; height:100%; object-fit:cover;
+            opacity:0; transition:opacity 0.4s ease;
+        }
+        .hero-img img.loaded { opacity:1; }
+        .hero-img-placeholder {
+            font-size:60px; opacity:0.15; position:absolute;
+        }
+        /* MAIN */
+        .main { max-width:1280px; margin:0 auto; padding:50px 20px 80px; }
+        .section-label {
+            font-size:12px; font-weight:600; letter-spacing:0.12em;
+            text-transform:uppercase; color:var(--text-tertiary);
+            margin-bottom:24px;
+        }
+        .bloques-grid {
+            display:grid; grid-template-columns:repeat(2,1fr); gap:20px;
+        }
+        /* BLOQUE CARD */
+        .bloque-card {
+            background:var(--bg-card); border:1px solid var(--border);
+            border-radius:var(--radius); text-decoration:none; color:inherit;
+            transition:all 0.22s ease; display:flex; flex-direction:column;
+            overflow:hidden; position:relative;
+        }
+        .bloque-card:hover {
+            border-color:var(--border-hover);
+            box-shadow:var(--shadow-md);
+            transform:translateY(-2px);
+        }
+        .bloque-card:hover .card-title { color:var(--sc,var(--accent)); }
+        .card-img {
+            width:100%; height:200px; overflow:hidden; flex-shrink:0;
+            background:#f5f2eb; display:flex; align-items:center; justify-content:center;
+            position:relative;
+        }
+        .card-img .img-bg {
+            position:absolute; inset:0; width:100%; height:100%;
+            object-fit:cover; filter:blur(22px) brightness(1.15) saturate(0.6);
+            transform:scale(1.2); opacity:0; transition:opacity 0.4s; z-index:0;
+        }
+        .card-img::after {
+            content:''; position:absolute; inset:0;
+            background:rgba(255,255,255,0.45); pointer-events:none; z-index:1;
+        }
+        .card-img .img-fg {
+            position:relative; z-index:2;
+            max-width:100%; max-height:100%;
+            width:auto; height:auto; object-fit:contain;
+            display:block; opacity:0; padding:8px;
+            transition:opacity 0.35s ease, transform 0.35s ease;
+        }
+        .card-img .img-bg.loaded { opacity:1; }
+        .card-img .img-fg.loaded { opacity:1; }
+        .bloque-card:hover .card-img .img-fg { transform:scale(1.04); }
+        .card-img-placeholder {
+            font-size:42px; opacity:0.2; position:absolute; z-index:0;
+            transition:opacity 0.3s;
+        }
+        .card-img:has(.img-fg.loaded) .card-img-placeholder { opacity:0; }
+        .card-body { padding:20px 22px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+        .card-bloque-num {
+            font-size:11px; font-weight:600; letter-spacing:0.1em;
+            text-transform:uppercase; color:var(--sc,var(--accent)); opacity:0.7;
+        }
+        .card-title { font-size:18px; font-weight:600; line-height:1.35; padding-right:20px; transition:color 0.2s; }
+        .card-desc { font-size:13px; color:var(--text-tertiary); line-height:1.6; }
+        .card-sections {
+            margin-top:6px; display:flex; flex-wrap:wrap; gap:6px;
+        }
+        .card-section-tag {
+            font-size:11px; background:var(--bg-secondary); color:var(--text-secondary);
+            padding:3px 8px; border-radius:4px; font-weight:500;
+        }
+        .card-arrow {
+            position:absolute; bottom:18px; right:20px; color:var(--text-tertiary);
+            opacity:0; transform:translateX(-4px); transition:all 0.2s; font-size:15px;
+        }
+        .bloque-card:hover .card-arrow { opacity:1; transform:translateX(0); }
+        /* WIDE CARD (Bloque V spans full width) */
+        .bloque-card.wide { grid-column:1/-1; flex-direction:row; }
+        .bloque-card.wide .card-img { width:280px; height:auto; flex-shrink:0; }
+        /* FOOTER */
+        .footer {
+            max-width:1280px; margin:0 auto;
+            padding:24px 20px; border-top:1px solid var(--border);
+            text-align:center;
+        }
+        .footer p { font-size:13px; color:var(--text-tertiary); }
+        .footer a { color:var(--accent); text-decoration:none; }
+        .footer a:hover { text-decoration:underline; }
+        /* ORNAMENTAL DIVIDER */
+        .divider {
+            display:flex; align-items:center; gap:12px;
+            max-width:700px; margin:30px auto 40px;
+        }
+        .divider-line { flex:1; height:1.5px; background:var(--accent); opacity:0.2; }
+        .divider-gem { font-size:10px; color:var(--accent); opacity:0.5; }
+        /* ANIMATIONS */
+        @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+        .hero { animation:fadeUp 0.4s ease both; }
+        .bloques-grid { animation:fadeUp 0.5s 0.1s ease both; }
+        /* RESPONSIVE */
+        @media(max-width:760px){
+            .hero { grid-template-columns:1fr; padding:36px 14px 10px; }
+            .hero-img { display:none; }
+            .bloques-grid { grid-template-columns:1fr; }
+            .bloque-card.wide { flex-direction:column; }
+            .bloque-card.wide .card-img { width:100%; height:180px; }
+            .header-badge { display:none; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">φ</div>
+            <span class="logo-text">Filosofía</span>
+        </div>
+        <span class="header-badge">IES Alquipir · Cehegín</span>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Metafísica<br>y <em>Filosofía<br>de la Mente</em></h1>
+        <p>Apuntes completos de 1.º de Bachillerato. Ontología, realidad, tiempo, libertad, existencia de Dios y el problema mente-cuerpo.</p>
+        <p style="color:var(--text-tertiary); font-size:14px;">Selecciona un bloque del índice para comenzar.</p>
+        <span class="hero-tag">📚 1.º Bachillerato · Ontología y Metafísica</span>
+    </div>
+    <div class="hero-img" id="heroImg">
+        <span class="hero-img-placeholder">🧠</span>
+        <img id="heroImgEl" alt="Filosofía de la Mente" />
+    </div>
+</div>
+
+<main class="main">
+    <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-gem">◆</span>
+        <span class="divider-line"></span>
+        <span class="divider-gem">◇</span>
+        <span class="divider-line"></span>
+        <span class="divider-gem">◆</span>
+        <span class="divider-line"></span>
+    </div>
+
+    <p class="section-label">Índice de bloques temáticos</p>
+
+    <div class="bloques-grid">
+
+        <!-- BLOQUE I -->
+        <a class="bloque-card" href="bloque1.html" style="--sc:#8B6914" data-wiki="Allegory_of_the_cave">
+            <div class="card-img">
+                <span class="card-img-placeholder">🏛️</span>
+                <img class="img-bg" alt="">
+                <img class="img-fg" alt="Bloque I">
+            </div>
+            <div class="card-body">
+                <span class="card-bloque-num">Bloque I</span>
+                <span class="card-title">El Problema de lo Real</span>
+                <span class="card-desc">Apariencia y realidad, realidades virtuales, la lógica de la nada en Oriente y Occidente.</span>
+                <div class="card-sections">
+                    <span class="card-section-tag">1. Apariencia y realidad</span>
+                    <span class="card-section-tag">2. Realidad virtual</span>
+                    <span class="card-section-tag">3. La nada</span>
+                </div>
+            </div>
+            <span class="card-arrow">→</span>
+        </a>
+
+        <!-- BLOQUE II -->
+        <a class="bloque-card" href="bloque2.html" style="--sc:#1A5C8C" data-wiki="Aristotle">
+            <div class="card-img">
+                <span class="card-img-placeholder">📐</span>
+                <img class="img-bg" alt="">
+                <img class="img-fg" alt="Bloque II">
+            </div>
+            <div class="card-body">
+                <span class="card-bloque-num">Bloque II</span>
+                <span class="card-title">Ser, Unidad y Categorías</span>
+                <span class="card-desc">Monismo y pluralismo, categorías del ser, el problema de los universales, dualismo Oriental y Occidental.</span>
+                <div class="card-sections">
+                    <span class="card-section-tag">4. Unidad y pluralidad</span>
+                    <span class="card-section-tag">5. Categorías</span>
+                    <span class="card-section-tag">6. Universales</span>
+                    <span class="card-section-tag">7. Dualismo</span>
+                </div>
+            </div>
+            <span class="card-arrow">→</span>
+        </a>
+
+        <!-- BLOQUE III -->
+        <a class="bloque-card" href="bloque3.html" style="--sc:#1A7A40" data-wiki="Heraclitus">
+            <div class="card-img">
+                <span class="card-img-placeholder">⏳</span>
+                <img class="img-bg" alt="">
+                <img class="img-fg" alt="Bloque III">
+            </div>
+            <div class="card-body">
+                <span class="card-bloque-num">Bloque III</span>
+                <span class="card-title">Tiempo, Determinismo y Libertad</span>
+                <span class="card-desc">El tiempo en la filosofía antigua y moderna, el determinismo clásico, necesidad, azar y libre albedrío.</span>
+                <div class="card-sections">
+                    <span class="card-section-tag">8. El tiempo y el cambio</span>
+                    <span class="card-section-tag">9. Determinismo</span>
+                </div>
+            </div>
+            <span class="card-arrow">→</span>
+        </a>
+
+        <!-- BLOQUE IV -->
+        <a class="bloque-card" href="bloque4.html" style="--sc:#6B3FA0" data-wiki="Thomas_Aquinas">
+            <div class="card-img">
+                <span class="card-img-placeholder">✝️</span>
+                <img class="img-bg" alt="">
+                <img class="img-fg" alt="Bloque IV">
+            </div>
+            <div class="card-body">
+                <span class="card-bloque-num">Bloque IV</span>
+                <span class="card-title">El Problema de la Existencia de Dios</span>
+                <span class="card-desc">Teísmo, ateísmo y agnosticismo. Argumentos a favor y en contra. Ser finito y ser eterno.</span>
+                <div class="card-sections">
+                    <span class="card-section-tag">10. Teísmo / Ateísmo</span>
+                </div>
+            </div>
+            <span class="card-arrow">→</span>
+        </a>
+
+        <!-- BLOQUE V -->
+        <a class="bloque-card wide" href="bloque5.html" style="--sc:#B03028" data-wiki="René_Descartes">
+            <div class="card-img">
+                <span class="card-img-placeholder">🧠</span>
+                <img class="img-bg" alt="">
+                <img class="img-fg" alt="Bloque V">
+            </div>
+            <div class="card-body">
+                <span class="card-bloque-num">Bloque V</span>
+                <span class="card-title">El Problema Mente-Cuerpo</span>
+                <span class="card-desc">Antropología filosófica, teorías sobre la relación mente-cerebro, inteligencia artificial y filosofía de la mente, neurofilosofía.</span>
+                <div class="card-sections">
+                    <span class="card-section-tag">11. Antropología filosófica</span>
+                    <span class="card-section-tag">12. El problema mente-cerebro</span>
+                    <span class="card-section-tag">13. Teorías mente-cerebro</span>
+                    <span class="card-section-tag">15. Inteligencia Artificial</span>
+                    <span class="card-section-tag">16. Neurofilosofía</span>
+                </div>
+            </div>
+            <span class="card-arrow">→</span>
+        </a>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <p>Materiales elaborados por Francisco Jiménez · Dpto. de Filosofía · <a href="https://pacofilo.github.io" target="_blank">pacofilo.github.io</a></p>
+</footer>
+
+<script>
+// Carga imagen hero
+(function(){
+    const img = document.getElementById('heroImgEl');
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/Philosophy_of_mind')
+        .then(r => r.json())
+        .then(data => {
+            const src = data.originalimage?.source || data.thumbnail?.source;
+            if (!src) return;
+            const big = src.replace(/\/\d+px-/, '/800px-');
+            img.onload = () => img.classList.add('loaded');
+            img.src = big;
+        }).catch(()=>{});
+})();
+
+// Carga imágenes de tarjetas desde Wikipedia
+(async () => {
+    const cards = document.querySelectorAll('.bloque-card[data-wiki]');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const card = entry.target;
+                const title = card.dataset.wiki;
+                const imgBg = card.querySelector('.img-bg');
+                const imgFg = card.querySelector('.img-fg');
+                if (!imgFg) return;
+                fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        const src = data.originalimage?.source || data.thumbnail?.source;
+                        if (!src) return;
+                        const big = src.replace(/\/\d+px-/, '/640px-');
+                        if (imgBg) { imgBg.onload = () => imgBg.classList.add('loaded'); imgBg.src = big; }
+                        imgFg.onload = () => imgFg.classList.add('loaded');
+                        imgFg.src = big;
+                    }).catch(()=>{});
+                observer.unobserve(card);
+            }
+        });
+    }, { rootMargin: '200px' });
+    cards.forEach(c => observer.observe(c));
+})();
+</script>
+</body>
+</html>
